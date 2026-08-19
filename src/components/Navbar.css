@@ -18,7 +18,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.5rem;
+  padding: var(--space-8);
 }
 
 .desktop-only {
@@ -29,11 +29,61 @@
   display: none !important;
 }
 
+/* ── Responsive: Floating Cards ── */
+.floating-card-left,
+.floating-card-right {
+  display: flex;
+}
+
+/* ── Responsive: Dashboard Sidebar ── */
+.dashboard-sidebar {
+  display: flex;
+}
+
+@media (max-width: 1024px) {
+  .floating-card-left,
+  .floating-card-right {
+    display: none !important;
+  }
+}
+
 @media (max-width: 768px) {
   .desktop-only {
     display: none !important;
   }
   .mobile-only {
     display: flex !important;
+  }
+  .dashboard-sidebar {
+    display: none !important;
+  }
+}
+
+/* ── Responsive: ProductShowcase grid ── */
+@media (max-width: 900px) {
+  .container [style*="gridTemplateColumns: '1.4fr 1fr'"],
+  .container [style*="grid-template-columns: 1.4fr 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ── Responsive: Feature hero card grid ── */
+@media (max-width: 768px) {
+  .feature-card-hero {
+    grid-template-columns: 1fr !important;
+    padding: var(--space-32) !important;
+  }
+}
+
+/* ── Responsive: Footer ── */
+@media (max-width: 768px) {
+  footer .container:first-child {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
+
+@media (max-width: 480px) {
+  footer .container:first-child {
+    grid-template-columns: 1fr !important;
   }
 }

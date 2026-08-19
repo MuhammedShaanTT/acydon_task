@@ -5,7 +5,7 @@ export default function ScrollReveal({
     children,
     direction = 'up',
     delay = 0,
-    duration = 0.6,
+    duration = 0.7,
     className = '',
     once = true,
 }) {
@@ -14,10 +14,10 @@ export default function ScrollReveal({
     const [hasAnimated, setHasAnimated] = useState(false);
 
     const directionMap = {
-        up: { y: 30, x: 0 },
-        down: { y: -30, x: 0 },
-        left: { x: 30, y: 0 },
-        right: { x: -30, y: 0 },
+        up: { y: 40, x: 0 },
+        down: { y: -40, x: 0 },
+        left: { x: 40, y: 0 },
+        right: { x: -40, y: 0 },
     };
 
     const offset = directionMap[direction] || directionMap.up;
@@ -33,13 +33,13 @@ export default function ScrollReveal({
                         transition: {
                             duration,
                             delay,
-                            ease: [0.4, 0, 0.2, 1],
+                            ease: [0.16, 1, 0.3, 1],
                         },
                     });
                     setHasAnimated(true);
                 }
             },
-            { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+            { threshold: 0.1, rootMargin: '0px 0px -60px 0px' }
         );
 
         if (ref.current) observer.observe(ref.current);

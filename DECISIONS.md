@@ -1,7 +1,7 @@
 # Frontend Challenge - Decisions
 
 ## Track Chosen: Part 2 (The Premium Home Page)
-**Product:** Shopverse (Repositioned as a Premium Headless Commerce SaaS)
+**Product:** Tiswa (Premium Headless Commerce SaaS)
 
 ---
 

@@ -11,7 +11,6 @@ export default function Home() {
     const [konamiIndex, setKonamiIndex] = useState(0);
     const [isEasterEggActive, setIsEasterEggActive] = useState(false);
 
-    // Konami code implementation (Easter Egg)
     useEffect(() => {
         const handleKeyDown = (e) => {
             if (e.key === KONAMI_CODE[konamiIndex]) {
@@ -26,7 +25,6 @@ export default function Home() {
                 setKonamiIndex(0);
             }
         };
-
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
     }, [konamiIndex]);
@@ -34,10 +32,14 @@ export default function Home() {
     return (
         <PageTransition>
             <div className={`landing-wrapper ${isEasterEggActive ? 'konami-active' : ''}`}>
-                <div className="ambient-background" />
+                {/* Atmospheric Background Layers */}
+                <div className="ambient-background">
+                    <div className="ambient-glow-hero" />
+                    <div className="ambient-glow-showcase" />
+                </div>
                 <div className="noise-overlay" />
-                
-                <main>
+
+                <main style={{ position: 'relative', zIndex: 1 }}>
                     <Hero />
                     <ProductShowcase />
                     <Features />
