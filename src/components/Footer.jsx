@@ -1,47 +1,82 @@
 import { Link } from 'react-router-dom';
-import { FiGithub, FiMail, FiMapPin, FiPhone } from 'react-icons/fi';
+import { FiTwitter, FiGithub, FiLinkedin } from 'react-icons/fi';
 
 export default function Footer() {
     return (
-        <footer className="site-footer">
-            <div className="footer-content">
-                <div className="footer-brand">
-                    <span className="footer-logo">TISWA</span>
-                    <p>Curated for the extraordinary. Your destination for quality products from trusted sellers worldwide.</p>
-                    <div className="footer-social">
-                        <a href="https://github.com/MuhammedShaanTT" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                            <FiGithub />
-                        </a>
-                        <a href="mailto:contact@tiswa.com" aria-label="Email">
-                            <FiMail />
-                        </a>
+        <footer style={{
+            borderTop: '1px solid var(--border-subtle)',
+            padding: '4rem 2rem 2rem',
+            marginTop: '4rem',
+            background: 'var(--bg-base)'
+        }}>
+            <div className="container" style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+                gap: '3rem',
+                marginBottom: '4rem'
+            }}>
+                <div>
+                    <Link to="/" style={{ 
+                        fontFamily: 'var(--font-display)', 
+                        fontWeight: 700, 
+                        fontSize: '1.25rem',
+                        letterSpacing: '-0.02em',
+                        color: 'var(--text-primary)',
+                        textDecoration: 'none',
+                        display: 'inline-block',
+                        marginBottom: '1rem'
+                    }}>
+                        Tiswa.
+                    </Link>
+                    <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.6, maxWidth: '250px' }}>
+                        The premium headless commerce engine for modern engineering teams.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 style={{ fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-primary)', marginBottom: '1.25rem' }}>Platform</h4>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                        <Link to="/" style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontSize: '0.9rem' }}>Infrastructure</Link>
+                        <Link to="/" style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontSize: '0.9rem' }}>Edge Network</Link>
+                        <Link to="/" style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontSize: '0.9rem' }}>Pricing</Link>
                     </div>
                 </div>
-                <div className="footer-links">
-                    <div className="footer-col">
-                        <h4>Shop</h4>
-                        <Link to="/">All Products</Link>
-                        <Link to="/cart">My Cart</Link>
-                        <Link to="/orders">My Orders</Link>
-                        <Link to="/wishlist">Wishlist</Link>
+
+                <div>
+                    <h4 style={{ fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-primary)', marginBottom: '1.25rem' }}>Resources</h4>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                        <Link to="/" style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontSize: '0.9rem' }}>Documentation</Link>
+                        <Link to="/" style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontSize: '0.9rem' }}>API Reference</Link>
+                        <Link to="/" style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontSize: '0.9rem' }}>Blog</Link>
                     </div>
-                    <div className="footer-col">
-                        <h4>Account</h4>
-                        <Link to="/login">Login</Link>
-                        <Link to="/register">Register</Link>
-                        <Link to="/profile">Profile</Link>
-                    </div>
-                    <div className="footer-col">
-                        <h4>Contact</h4>
-                        <span className="footer-contact"><FiMapPin /> India</span>
-                        <span className="footer-contact"><FiPhone /> +91 9037572701</span>
-                        <span className="footer-contact"><FiMail /> t1swa.official@gmail.com</span>
+                </div>
+
+                <div>
+                    <h4 style={{ fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-primary)', marginBottom: '1.25rem' }}>Connect</h4>
+                    <div style={{ display: 'flex', gap: '1rem' }}>
+                        <a href="#" style={{ color: 'var(--text-secondary)', fontSize: '1.25rem' }}><FiTwitter /></a>
+                        <a href="#" style={{ color: 'var(--text-secondary)', fontSize: '1.25rem' }}><FiGithub /></a>
+                        <a href="#" style={{ color: 'var(--text-secondary)', fontSize: '1.25rem' }}><FiLinkedin /></a>
                     </div>
                 </div>
             </div>
-            <div className="footer-bottom">
-                <p>© {new Date().getFullYear()} TISWA. Built with ❤️ by Muhammed Shaan</p>
-                <p>All rights reserved.</p>
+
+            <div className="container" style={{
+                borderTop: '1px solid var(--border-subtle)',
+                paddingTop: '2rem',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                flexWrap: 'wrap',
+                gap: '1rem'
+            }}>
+                <div style={{ color: 'var(--text-tertiary)', fontSize: '0.85rem' }}>
+                    &copy; {new Date().getFullYear()} Tiswa Technologies Inc. All rights reserved.
+                </div>
+                <div style={{ display: 'flex', gap: '1.5rem', color: 'var(--text-tertiary)', fontSize: '0.85rem' }}>
+                    <Link to="/" style={{ color: 'inherit', textDecoration: 'none' }}>Privacy</Link>
+                    <Link to="/" style={{ color: 'inherit', textDecoration: 'none' }}>Terms</Link>
+                </div>
             </div>
         </footer>
     );

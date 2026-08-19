@@ -71,7 +71,7 @@ function App() {
     return (
         <AuthProvider>
             <ToastProvider>
-                <BrowserRouter>
+                <BrowserRouter basename="/acydon_task">
                     <Navbar />
                     <div style={{ minHeight: 'calc(100vh - 160px)' }}>
                         <AnimatedRoutes />
